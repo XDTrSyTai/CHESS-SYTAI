@@ -630,7 +630,11 @@
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (pendingPromotion) {
+      if (dragState) {
+        finishDrag();
+        clearSelection();
+        render();
+      } else if (pendingPromotion) {
         closePromotionModal();
         clearSelection();
         render();

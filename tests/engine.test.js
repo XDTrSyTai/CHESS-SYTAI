@@ -289,10 +289,11 @@ test('50-move rule triggers draw_fifty_move at halfMoveClock === 100 and resets 
 });
 
 test('Undo restores full state across capture, castling, en passant, promotion, and draw', () => {
+  // 1. Capture + full rollback to start
   const game = new ChessGame();
   moveAlg(game, 'e2', 'e4');
   moveAlg(game, 'd7', 'd5');
-  moveAlg(game, 'e4', 'd5'); // White captures Black pawn
+  moveAlg(game, 'e4', 'd5');
   assert.deepEqual(game.capturedByWhite, ['p']);
   assert.equal(game.getMaterialBalance(), 1);
 
@@ -302,26 +303,78 @@ test('Undo restores full state across capture, castling, en passant, promotion, 
   assert.equal(game.turn, 'w');
   assert.deepEqual(game.board[3][3], { color: 'b', type: 'p' });
   assert.deepEqual(game.board[4][4], { color: 'w', type: 'p' });
-
-  // Undo down to start
   assert.equal(game.undo(), true);
   assert.equal(game.undo(), true);
   assert.equal(game.undo(), false);
   assert.equal(game.lastMove, null);
   assert.equal(game.history.length, 0);
+
+  // 2. Castling & corner rook capture castling-right restoration
+  const castleGame = new ChessGame();
+  castleGame.loadFEN('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1');
+  assert.ok(moveAlg(castleGame, 'e1', 'g1'));
+  assert.equal(castleGame.castling.wK, false);
+  assert.equal(castleGame.castling.wQ, false);
+  assert.equal(castleGame.undo(), true);
+  assert.equal(castleGame.castling.wK, true);
+  assert.equal(castleGame.castling.wQ, true);
+  assert.deepEqual(castleGame.board[7][4], { color: 'w', type: 'k' });
+  assert.deepEqual(castleGame.board[7][7], { color: 'w', type: 'r' });
+  assert.equal(castleGame.board[7][5], null);
+  assert.equal(castleGame.board[7][6], null);
+
+  const rookCapGame = new ChessGame();
+  rookCapGame.loadFEN('r3k2r/8/8/8/8/8/1B6/4K3 w kq - 0 1');
+  assert.ok(moveAlg(rookCapGame, 'b2', 'h8'));
+  assert.equal(rookCapGame.castling.bK, false);
+  assert.equal(rookCapGame.undo(), true);
+  assert.equal(rookCapGame.castling.bK, true);
+  assert.equal(rookCapGame.castling.bQ, true);
+  assert.deepEqual(rookCapGame.board[0][7], { color: 'b', type: 'r' });
+
+  // 3. En passant restoration (victim pawn + enPassant target square)
+  const epGame = new ChessGame();
+  moveAlg(epGame, 'e2', 'e4');
+  moveAlg(epGame, 'a7', 'a6');
+  moveAlg(epGame, 'e4', 'e5');
+  moveAlg(epGame, 'd7', 'd5');
+  assert.ok(moveAlg(epGame, 'e5', 'd6'));
+  assert.equal(epGame.board[3][3], null);
+  assert.equal(epGame.undo(), true);
+  assert.deepEqual(epGame.board[3][3], { color: 'b', type: 'p' });
+  assert.deepEqual(epGame.board[3][4], { color: 'w', type: 'p' });
+  assert.equal(epGame.board[2][3], null);
+  assert.deepEqual(epGame.enPassant, sq('d6'));
+  assert.deepEqual(epGame.capturedByWhite, []);
+
+  // 4. Promotion restoration back to Pawn
+  const promoGame = new ChessGame();
+  promoGame.loadFEN('4k3/P7/8/8/8/8/8/4K3 w - - 0 1');
+  assert.ok(moveAlg(promoGame, 'a7', 'a8', 'q'));
+  assert.deepEqual(promoGame.board[0][0], { color: 'w', type: 'q' });
+  assert.equal(promoGame.undo(), true);
+  assert.deepEqual(promoGame.board[1][0], { color: 'w', type: 'p' });
+  assert.equal(promoGame.board[0][0], null);
+
+  // 5. Stalemate draw rollback back to playable state
+  const drawGame = new ChessGame();
+  drawGame.loadFEN('7k/5Q2/8/6K1/8/8/8/8 w - - 0 1');
+  assert.ok(moveAlg(drawGame, 'g5', 'g6'));
+  assert.equal(drawGame.status, 'stalemate');
+  assert.equal(drawGame.isGameOver(), true);
+  assert.equal(drawGame.undo(), true);
+  assert.equal(drawGame.status, 'playing');
+  assert.equal(drawGame.isGameOver(), false);
 });
 
-test('Captured lists stay sorted Q > R > B > N > P and material balance is accurate', () => {
+test('Captured lists stay sorted Q > R > B > N > P even when lower-value piece is captured first', () => {
   const game = new ChessGame();
-  game.loadFEN('4k3/8/8/3q4/4R3/8/4p3/4K3 w - - 0 1');
-  moveAlg(game, 'e4', 'd5'); // White captures Queen (unlikely diagonally, let's place correctly!)
-  assert.equal(game.capturedByWhite.length, 0); // invalid rook diagonal rejected!
-
   game.loadFEN('4k3/8/8/4q3/4R3/8/4p3/4K3 w - - 0 1');
-  assert.ok(moveAlg(game, 'e4', 'e5')); // White captures Black Queen (+9)
+  assert.ok(moveAlg(game, 'e4', 'e2')); // Capture Pawn (1) FIRST
+  assert.deepEqual(game.capturedByWhite, ['p']);
   assert.ok(moveAlg(game, 'e8', 'd8'));
-  assert.ok(moveAlg(game, 'e5', 'e2')); // White captures Black Pawn (+1)
-  assert.deepEqual(game.capturedByWhite, ['q', 'p']);
+  assert.ok(moveAlg(game, 'e2', 'e5')); // Capture Queen (9) SECOND
+  assert.deepEqual(game.capturedByWhite, ['q', 'p']); // Must re-sort Q before P
   assert.equal(game.getMaterialBalance(), 5); // White has R(5), Black has nothing
 });
 
