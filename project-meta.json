@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "id": "chess-web",
+  "slug": "co-vua-co-dien-chess-web",
+  "name": "Cờ Vua Cổ Điển (Chess Web)",
+  "shortTitle": "Cờ Vua Cổ Điển",
+  "category": "Web Application / Game",
+  "language": "vi",
+  "thumbnail": "assets/thumbnail.png",
+  "thumbnailAlt": "Giao diện ứng dụng web Cờ Vua Cổ Điển chơi trực tiếp bằng HTML, CSS và JavaScript thuần",
+  "screenshots": [
+    {
+      "label": "Giao diện Desktop (1280×800)",
+      "path": "assets/screenshot-desktop.png"
+    },
+    {
+      "label": "Giao diện Mobile (390×844)",
+      "path": "assets/screenshot-mobile.png"
+    }
+  ],
+  "shortGoal": "Xây dựng ứng dụng web chơi cờ vua tối giản bằng 100% HTML5, CSS3 và JavaScript thuần (không thư viện ngoài, chạy trực tiếp offline), hiện thực hóa trọn vẹn bộ luật cờ vua chuẩn FIDE cùng chế độ 2 người chơi và đấu với máy 3 cấp độ.",
+  "techStack": [
+    "HTML5",
+    "CSS3",
+    "JavaScript (ES6+)",
+    "Inline SVG",
+    "Pointer Events API",
+    "Node.js Assert (Testing)"
+  ],
+  "author": "[TÊN_CỦA_BẠN]",
+  "role": "Nhà phát triển cá nhân độc lập (Solo Frontend Developer — 100% dự án)",
+  "personalWorkSummary": "Tự thiết kế giao diện cổ điển tối giản responsive, tự xây dựng engine luật cờ vua chuẩn FIDE tách biệt khỏi DOM, tự lập trình AI 3 cấp độ (Minimax + Alpha-Beta + Quiescence), cài đặt nhấn-chọn & kéo-thả bằng Pointer Events, viết 23 bài kiểm thử tự động và kiểm chứng thực tế trên trình duyệt.",
+  "links": {
+    "source": "https://github.com/<github-username>/chess-web",
+    "demo": "https://<github-username>.github.io/chess-web/",
+    "hasPlaceholderLinks": true,
+    "linkRequirementNote": "Cần thay <github-username> bằng liên kết GitHub hoặc bản demo trực tuyến (GitHub Pages / Netlify) hoạt động thật trước khi xuất bản lên web tổng để đảm bảo mỗi dự án có ít nhất một liên kết sử dụng được."
+  },
+  "detailButtonLabel": "Xem chi tiết",
+  "details": {
+    "problem": "Nhiều ứng dụng cờ vua trên web phụ thuộc vào thư viện luật có sẵn hoặc framework nặng, trong khi các bản tự viết đơn giản thường bỏ sót các luật biên quan trọng của chuẩn FIDE (nhập thành qua ô bị chiếu, bắt tốt qua đường giằng ngang, các luật hòa cờ). Dự án đặt mục tiêu xây dựng một trang web cờ vua hoàn chỉnh chỉ bằng HTML, CSS, JavaScript thuần chạy ngay khi mở file index.html (kể cả offline), giao diện tối giản dễ dùng trên desktop lẫn mobile, đảm bảo chuẩn xác luật FIDE và tích hợp AI 3 cấp độ phản hồi mượt mà.",
+    "mainFeatures": [
+      "Luật cờ vua chuẩn FIDE đầy đủ: di chuyển hợp lệ, lọc nước chống tự chiếu/giằng quân, chiếu và chiếu hết.",
+      "Đầy đủ nước đi đặc biệt: nhập thành gần & xa (gồm hủy quyền khi Xe góc bị ăn), bắt tốt qua đường (kể cả giằng ngang lộ Vua), phong cấp Tốt (modal chọn Hậu, Xe, Tượng, Mã).",
+      "Nhận diện tự động cả 4 điều kiện hòa FIDE: Hòa Pat (Stalemate), Không đủ lực lượng chiếu hết, Lặp lại thế cờ 3 lần (en passant hiệu lực) và Luật 50 nước đi.",
+      "2 chế độ chơi: 2 người trên cùng máy và Đấu với máy AI 3 cấp độ (Dễ, Trung bình, Khó).",
+      "Bộ quân cờ vector SVG chuẩn Staunton nhúng sẵn offline, hỗ trợ song song nhấn-chọn (click-to-move) và kéo-thả (drag-and-drop) trên chuột lẫn cảm ứng.",
+      "Giao diện tối giản vừa đủ dùng: thanh trạng thái lượt/chiếu/kết quả, highlight nước vừa đi, chấm/vòng gợi ý ô hợp lệ, dải quân đã ăn kèm ưu thế điểm, nút Đi lại (Undo) thông minh và Ván mới."
+    ],
+    "personalContributions": [
+      "Thiết kế toàn bộ UI/UX tối giản phong cách gỗ cổ điển responsive vừa khít khung hình desktop và mobile (index.html, css/style.css) cùng bộ 12 quân cờ SVG Staunton (js/pieces.js).",
+      "Tự xây dựng engine luật cờ vua chuẩn FIDE tách biệt hoàn toàn khỏi DOM (js/engine.js), hỗ trợ nạp FEN và hoàn tác O(1) theo ngăn xếp snapshot.",
+      "Tự lập trình AI 3 cấp độ bằng Minimax, cắt tỉa Alpha-Beta, bảng điểm vị trí Piece-Square Tables (phân biệt Vua trung/tàn cuộc), MVV-LVA và Quiescence Search (js/ai.js).",
+      "Xây dựng lớp điều khiển DOM hợp nhất nhấn-chọn và kéo-thả Pointer Events, hộp thoại phong cấp, hoàn tác theo chế độ và hủy lượt AI bất đồng bộ an toàn (js/app.js).",
+      "Viết bộ 23 bài kiểm thử tự động Node.js bao gồm Perft(3)=8902 và Kiwipete Perft(2)=2039 (tests/engine.test.js), kiểm thử thực tế trên trình duyệt và đóng gói tài liệu tích hợp."
+    ],
+    "challengesAndSolutions": [
+      {
+        "challenge": "Vừa tách module sạch và viết unit test bằng Node.js, vừa mở trực tiếp index.html qua giao thức file:// không bị lỗi CORS.",
+        "solution": "Tổ chức 4 file JS thuần tải tuần tự qua <script defer>, nhúng SVG quân cờ trực tiếp trong js/pieces.js (không dùng fetch), và xuất song song globalThis.* + module.exports cho engine.js và ai.js."
+      },
+      {
+        "challenge": "Xử lý chính xác các luật biên phức tạp của chuẩn FIDE (bắt tốt qua đường gây giằng ngang lộ Vua, mất quyền nhập thành khi Xe góc bị ăn, khóa lặp thế cờ 3 lần với en passant không thực thi được).",
+        "solution": "Mô phỏng tạm mọi nước đi để kiểm tra an toàn Vua, cập nhật quyền nhập thành theo cả ô đi và ô đến, chỉ ghi nhận en passant hiệu lực vào khóa thế cờ, và kiểm chứng bằng Perft(3)=8902 cùng Kiwipete Perft(2)=2039."
+      },
+      {
+        "challenge": "Cắt tỉa Alpha-Beta kết hợp nhiễu ngẫu nhiên ở nút gốc từng gây lỗi fail-hard làm nước kém ghi đè nước ăn Hậu, đồng thời AI chạy đồng bộ dễ làm khựng UI hoặc xung đột khi người chơi bấm Đi lại giữa chừng.",
+        "solution": "Chuyển Quiescence sang fail-soft và nới đúng cửa sổ gốc ±jitter loại bỏ hoàn toàn sai số cắt tỉa; chạy AI trong setTimeout kèm bộ đếm aiRequestId và clearTimeout để hủy an toàn mọi lượt tính cũ."
+      },
+      {
+        "challenge": "Hợp nhất mượt nhấn-chọn và kéo-thả trên chuột lẫn màn hình cảm ứng mà không cuộn nhầm trang hoặc sót phần tử kéo trên DOM.",
+        "solution": "Dùng Pointer Events API kèm touch-action: none, ngưỡng 6px phân biệt click/drag, và hàm finishDrag() dọn sạch .drag-ghost thống nhất cho mọi trường hợp thả ngoài bàn cờ, pointercancel hoặc mất tiêu điểm cửa sổ."
+      }
+    ],
+    "resultsAndLessons": {
+      "results": [
+        "Hoàn thiện ứng dụng web cờ vua độc lập chỉ ~79 KB toàn bộ mã nguồn chạy, 0 thư viện ngoài, 0 lỗi console khi mở trực tiếp file://.",
+        "Đạt 23/23 bài kiểm thử tự động (bao gồm Perft(1)=20, Perft(2)=400, Perft(3)=8902 và Kiwipete Perft(2)=2039); AI mức Khó hoàn tất tìm kiếm trung cuộc nhanh chóng.",
+        "Kiểm chứng trực tiếp trên Chromium ở Desktop (1280×800) và Mobile (390×844): vừa gọn trong một khung hình không tràn ngang, đầy đủ click, kéo-thả, phong cấp, đấu máy và hoàn tác."
+      ],
+      "lessonsLearned": [
+        "Tách biệt hoàn toàn lớp logic thuần (engine, AI) khỏi lớp DOM giúp kiểm thử tự động nhanh, rõ ràng và dễ mở rộng.",
+        "Áp dụng TDD và kiểm chứng Perft giúp phát hiện sớm các lỗi thuật toán tinh vi (như fail-hard Alpha-Beta kết hợp jitter) mà chơi thử thủ công rất khó nhận ra.",
+        "Giữ giao diện tối giản tập trung vào trải nghiệm cốt lõi giúp sản phẩm gọn nhẹ, sắc nét và dễ sử dụng ngay từ lần mở đầu tiên."
+      ]
+    }
+  },
+  "metrics": {
+    "runtimeSizeKB": 79,
+    "externalDependencies": 0,
+    "automatedTestsPassed": 23,
+    "automatedTestsTotal": 23,
+    "perftDepth3Nodes": 8902,
+    "kiwipeteDepth2Nodes": 2039,
+    "consoleErrorsOnFileProtocol": 0
+  },
+  "placeholdersToReplace": [
+    "[TÊN_CỦA_BẠN]",
+    "https://github.com/<github-username>/chess-web",
+    "https://<github-username>.github.io/chess-web/"
+  ],
+  "aiIntegrationHints": {
+    "cardFields": [
+      "name",
+      "thumbnail",
+      "shortGoal",
+      "techStack",
+      "role",
+      "personalWorkSummary",
+      "links",
+      "detailButtonLabel"
+    ],
+    "detailViewFields": [
+      "details.problem",
+      "details.mainFeatures",
+      "details.personalContributions",
+      "details.challengesAndSolutions",
+      "details.resultsAndLessons"
+    ],
+    "assetsToCopy": [
+      "assets/thumbnail.png",
+      "assets/screenshot-desktop.png",
+      "assets/screenshot-mobile.png"
+    ],
+    "noteFile": "PORTFOLIO_NOTE.md"
+  }
+}
