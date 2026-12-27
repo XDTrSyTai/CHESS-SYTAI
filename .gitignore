@@ -1,0 +1,11 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node (not used at runtime, ignored if ever generated)
+node_modules/
+
+# Temporary workspace
+.superpowers/
