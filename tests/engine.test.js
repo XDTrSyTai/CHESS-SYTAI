@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const ChessEngine = require('../js/engine.js');
+const ChessAI = require('../js/ai.js');
 
 const { ChessGame, INITIAL_FEN } = ChessEngine;
 
@@ -322,6 +323,96 @@ test('Captured lists stay sorted Q > R > B > N > P and material balance is accur
   assert.ok(moveAlg(game, 'e5', 'e2')); // White captures Black Pawn (+1)
   assert.deepEqual(game.capturedByWhite, ['q', 'p']);
   assert.equal(game.getMaterialBalance(), 5); // White has R(5), Black has nothing
+});
+
+test('Kiwipete stress position matches Perft(1)=48 and Perft(2)=2039', () => {
+  const game = new ChessGame();
+  game.loadFEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');
+  assert.equal(perft(game, 1), 48);
+  assert.equal(perft(game, 2), 2039);
+});
+
+console.log('\n=== Chess AI Tests ===');
+
+test('AI returns a legal move for easy, medium, and hard across opening, in-check, and promotion', () => {
+  const fens = [
+    INITIAL_FEN,
+    'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3',
+    '4k3/8/8/8/8/8/4Q3/4K3 b - - 0 1',       // Black in check
+    '8/4P3/8/8/8/8/k7/4K3 w - - 0 1',         // Pawn promotion available
+  ];
+
+  for (const level of ['easy', 'medium', 'hard']) {
+    for (const fen of fens) {
+      const game = new ChessGame();
+      game.loadFEN(fen);
+      const beforeKey = game.getPositionKey();
+      const move = ChessAI.chooseBestMove(game, level);
+      assert.ok(move, `AI (${level}) should return a move for ${fen}`);
+      assert.equal(game.getPositionKey(), beforeKey, 'AI must not mutate caller game state');
+      assert.equal(game.history.length, 0, 'AI must not mutate caller history');
+
+      const applied = game.makeMove(
+        move.from.row,
+        move.from.col,
+        move.to.row,
+        move.to.col,
+        move.promotion
+      );
+      assert.ok(applied, `AI (${level}) returned illegal move on ${fen}`);
+    }
+  }
+});
+
+test('AI returns null on checkmate and stalemate positions', () => {
+  const mate = new ChessGame();
+  mate.loadFEN('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1'); // stalemate
+  assert.equal(ChessAI.chooseBestMove(mate, 'hard'), null);
+
+  const cm = new ChessGame();
+  cm.loadFEN('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3'); // Fool's Mate
+  assert.equal(ChessAI.chooseBestMove(cm, 'medium'), null);
+});
+
+test('AI medium and hard find immediate mate-in-1 for Black and White', () => {
+  for (const level of ['medium', 'hard']) {
+    // White mate in 1: Ra8#
+    const wMate = new ChessGame();
+    wMate.loadFEN('6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1');
+    const wm = ChessAI.chooseBestMove(wMate, level);
+    assert.ok(wm);
+    wMate.makeMove(wm.from.row, wm.from.col, wm.to.row, wm.to.col, wm.promotion);
+    assert.equal(wMate.status, 'checkmate', `${level} should deliver White mate-in-1`);
+
+    // Black mate in 1: ...Ra1#
+    const bMate = new ChessGame();
+    bMate.loadFEN('r3k3/8/8/8/8/8/5PPP/6K1 b - - 0 1');
+    const bm = ChessAI.chooseBestMove(bMate, level);
+    assert.ok(bm);
+    bMate.makeMove(bm.from.row, bm.from.col, bm.to.row, bm.to.col, bm.promotion);
+    assert.equal(bMate.status, 'checkmate', `${level} should deliver Black mate-in-1`);
+  }
+});
+
+test('AI medium and hard capture an undefended free Queen', () => {
+  for (const level of ['medium', 'hard']) {
+    const game = new ChessGame();
+    game.loadFEN('4k3/8/8/4q3/8/8/4R3/4K3 w - - 0 1');
+    const move = ChessAI.chooseBestMove(game, level);
+    assert.ok(move);
+    assert.deepEqual(move.from, sq('e2'));
+    assert.deepEqual(move.to, sq('e5'));
+  }
+});
+
+test('AI hard completes a rich midgame search promptly (< 2000ms)', () => {
+  const game = new ChessGame();
+  game.loadFEN('r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 0 6');
+  const start = Date.now();
+  const move = ChessAI.chooseBestMove(game, 'hard');
+  const elapsed = Date.now() - start;
+  assert.ok(move);
+  assert.ok(elapsed < 2000, `Expected hard AI < 2000ms, took ${elapsed}ms`);
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed\n`);
