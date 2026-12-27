@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cờ Vua Cổ Điển</title>
+  <meta name="description" content="Ứng dụng chơi cờ vua cổ điển bằng HTML5, CSS3 và JavaScript thuần với đầy đủ luật FIDE, chơi 2 người và đấu với máy 3 cấp độ.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c3d2e'/%3E%3Crect x='8' y='8' width='24' height='24' fill='%23f0d9b5'/%3E%3Crect x='32' y='8' width='24' height='24' fill='%23b58863'/%3E%3Crect x='8' y='32' width='24' height='24' fill='%23b58863'/%3E%3Crect x='32' y='32' width='24' height='24' fill='%23f0d9b5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/pieces.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/ai.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="app-title">Cờ Vua Cổ Điển</h1>
+      <div class="controls">
+        <label class="sr-only" for="mode-select">Chế độ chơi</label>
+        <select id="mode-select" class="mode-select" aria-label="Chế độ chơi">
+          <option value="pvp">2 người chơi</option>
+          <option value="ai-easy">Đấu máy — Dễ</option>
+          <option value="ai-medium" selected>Đấu máy — Trung bình</option>
+          <option value="ai-hard">Đấu máy — Khó</option>
+        </select>
+        <button id="undo-btn" class="btn btn-secondary" type="button" disabled>Đi lại</button>
+        <button id="new-game-btn" class="btn btn-primary" type="button">Ván mới</button>
+      </div>
+    </header>
+
+    <section class="status-bar" id="status-bar" aria-live="polite">
+      <span class="turn-dot turn-white" id="turn-indicator" aria-hidden="true"></span>
+      <span class="status-text" id="status-text">Lượt quân Trắng</span>
+    </section>
+
+    <section class="captured-strip" id="captured-black" aria-label="Quân Đen đã ăn">
+      <span class="player-label" id="label-black">Quân Đen (Máy)</span>
+      <div class="captured-pieces" id="captured-black-pieces"></div>
+      <span class="material-badge" id="advantage-black" hidden></span>
+    </section>
+
+    <section class="board-shell" id="board-wrap">
+      <div id="chessboard" class="chessboard" role="grid" aria-label="Bàn cờ vua 8x8"></div>
+
+      <div id="promotion-modal" class="promotion-modal" hidden role="dialog" aria-modal="true" aria-labelledby="promotion-title">
+        <div class="promotion-card">
+          <p id="promotion-title" class="promotion-title">Chọn quân phong cấp</p>
+          <div id="promotion-choices" class="promotion-choices"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="captured-strip" id="captured-white" aria-label="Quân Trắng đã ăn">
+      <span class="player-label" id="label-white">Quân Trắng (Bạn)</span>
+      <div class="captured-pieces" id="captured-white-pieces"></div>
+      <span class="material-badge" id="advantage-white" hidden></span>
+    </section>
+  </main>
+</body>
+</html>
