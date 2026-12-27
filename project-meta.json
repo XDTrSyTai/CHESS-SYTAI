@@ -27,14 +27,16 @@
     "Pointer Events API",
     "Node.js Assert (Testing)"
   ],
-  "author": "[TÊN_CỦA_BẠN]",
+  "author": "XDTrSyTai",
   "role": "Nhà phát triển cá nhân độc lập (Solo Frontend Developer — 100% dự án)",
   "personalWorkSummary": "Tự thiết kế giao diện cổ điển tối giản responsive, tự xây dựng engine luật cờ vua chuẩn FIDE tách biệt khỏi DOM, tự lập trình AI 3 cấp độ (Minimax + Alpha-Beta + Quiescence), cài đặt nhấn-chọn & kéo-thả bằng Pointer Events, viết 23 bài kiểm thử tự động và kiểm chứng thực tế trên trình duyệt.",
   "links": {
-    "source": "https://github.com/<github-username>/chess-web",
-    "demo": "https://<github-username>.github.io/chess-web/",
-    "hasPlaceholderLinks": true,
-    "linkRequirementNote": "Cần thay <github-username> bằng liên kết GitHub hoặc bản demo trực tuyến (GitHub Pages / Netlify) hoạt động thật trước khi xuất bản lên web tổng để đảm bảo mỗi dự án có ít nhất một liên kết sử dụng được."
+    "source": "https://github.com/XDTrSyTai/CHESS-SYTAI",
+    "gitUrl": "https://github.com/XDTrSyTai/CHESS-SYTAI.git",
+    "demo": null,
+    "githubPagesCandidate": "https://xdtrsytai.github.io/CHESS-SYTAI/",
+    "hasPlaceholderLinks": false,
+    "linkRequirementNote": "Liên kết mã nguồn GitHub (https://github.com/XDTrSyTai/CHESS-SYTAI) là liên kết thật sử dụng được ngay — AI hãy dùng trực tiếp liên kết này khi thêm dự án vào web tổng. Chỉ gắn thêm trường demo sau khi chủ dự án bật GitHub Pages hoặc deploy Netlify."
   },
   "detailButtonLabel": "Xem chi tiết",
   "details": {
@@ -94,10 +96,10 @@
     "kiwipeteDepth2Nodes": 2039,
     "consoleErrorsOnFileProtocol": 0
   },
-  "placeholdersToReplace": [
-    "[TÊN_CỦA_BẠN]",
-    "https://github.com/<github-username>/chess-web",
-    "https://<github-username>.github.io/chess-web/"
+  "placeholdersToReplace": [],
+  "optionalCustomizations": [
+    "Có thể thay author 'XDTrSyTai' bằng họ tên hiển thị chung trên web tổng nếu muốn.",
+    "Nếu bật GitHub Pages cho kho CHESS-SYTAI, cập nhật links.demo thành 'https://xdtrsytai.github.io/CHESS-SYTAI/'."
   ],
   "aiIntegrationHints": {
     "cardFields": [

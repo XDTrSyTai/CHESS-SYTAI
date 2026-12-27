@@ -88,7 +88,7 @@ Kết quả kỳ vọng: **23 passed, 0 failed** (bao gồm kiểm chứng toán
 
 ## Vai trò và phần công việc cá nhân
 
-- **Tác giả**: `[TÊN_CỦA_BẠN]`
+- **Tác giả**: `XDTrSyTai` *(có thể thay bằng họ tên đầy đủ nếu cần)*
 - **Vai trò**: Nhà phát triển cá nhân độc lập (Solo Frontend Developer — 100% dự án).
 - **Công việc đã thực hiện**:
   - Thiết kế bố cục tối giản, phong cách gỗ cổ điển và bộ quân cờ vector SVG chuẩn Staunton.
@@ -101,31 +101,21 @@ Kết quả kỳ vọng: **23 passed, 0 failed** (bao gồm kiểm chứng toán
 
 ## Liên kết mã nguồn & bản demo
 
-> **Lưu ý trước khi đăng**: Hãy thay thế các placeholder dưới đây bằng thông tin thật của bạn để đảm bảo dự án có ít nhất một liên kết hoạt động được.
+- **Mã nguồn (GitHub)**: [https://github.com/XDTrSyTai/CHESS-SYTAI](https://github.com/XDTrSyTai/CHESS-SYTAI) *(liên kết chính thức đang hoạt động)*
+- **Git Clone**: `https://github.com/XDTrSyTai/CHESS-SYTAI.git`
+- **Bản demo trực tuyến (tùy chọn sau khi bật GitHub Pages)**: `https://xdtrsytai.github.io/CHESS-SYTAI/` *(chưa bật mặc định — xem hướng dẫn bên dưới nếu muốn có thêm link chơi trực tiếp)*
 
-- **Mã nguồn (GitHub)**: `https://github.com/<github-username>/chess-web` *(placeholder — cần cập nhật)*
-- **Bản demo trực tuyến**: `https://<github-username>.github.io/chess-web/` *(placeholder — cần cập nhật)*
-
-### Checklist chỗ cần thay trước khi công bố
-- [ ] Thay `[TÊN_CỦA_BẠN]` trong `README.md`, `PORTFOLIO_NOTE.md` và `project-meta.json`.
-- [ ] Thay `<github-username>` thành tên tài khoản GitHub thật (hoặc thay URL demo Netlify/Vercel nếu deploy nền tảng khác).
-- [ ] Đẩy mã nguồn lên GitHub và bật GitHub Pages hoặc deploy lên Netlify để xác minh liên kết truy cập được.
-
-### Hướng dẫn 3 bước deploy nhanh để có bản demo trực tuyến
+### Hướng dẫn bật bản demo trực tuyến (tùy chọn)
 
 **Cách 1 — GitHub Pages (miễn phí, 1 phút):**
-1. Tạo repository mới tên `chess-web` trên GitHub và đẩy mã nguồn từ thư mục này:
-   ```bash
-   git remote add origin https://github.com/<github-username>/chess-web.git
-   git push -u origin main
-   ```
-2. Vào **Settings → Pages** của repository trên GitHub.
-3. Tại mục **Build and deployment**, chọn **Deploy from a branch** → nhánh `main`, thư mục `/ (root)` → bấm **Save**. Sau ~1 phút, bản demo sẽ hoạt động tại `https://<github-username>.github.io/chess-web/`.
+1. Truy cập kho mã nguồn [https://github.com/XDTrSyTai/CHESS-SYTAI](https://github.com/XDTrSyTai/CHESS-SYTAI) và vào **Settings → Pages**.
+2. Tại mục **Build and deployment**, chọn **Deploy from a branch** → nhánh `main`, thư mục `/ (root)` → bấm **Save**.
+3. Sau ~1 phút, bản demo sẽ hoạt động tại `https://xdtrsytai.github.io/CHESS-SYTAI/` (cập nhật thêm vào `PORTFOLIO_NOTE.md` và `project-meta.json` nếu muốn hiển thị cả hai link trên web tổng).
 
 **Cách 2 — Netlify Drop (nhanh nhất, không cần cấu hình):**
 1. Truy cập [app.netlify.com/drop](https://app.netlify.com/drop).
 2. Kéo thả toàn bộ thư mục `CHESS-WEB` vào khung tải lên.
-3. Nhận ngay đường dẫn demo HTTPS hoạt động trực tiếp và dán vào `README.md`, `PORTFOLIO_NOTE.md`, `project-meta.json`.
+3. Nhận ngay đường dẫn demo HTTPS hoạt động trực tiếp và bổ sung vào `PORTFOLIO_NOTE.md` / `project-meta.json`.
 
 ---
 

@@ -8,11 +8,11 @@
 >    - Dùng `assets/thumbnail.png` làm **ảnh đại diện (thumbnail)** cho thẻ dự án (Project Card).
 >    - Dùng `assets/screenshot-desktop.png` và `assets/screenshot-mobile.png` nếu phần "Xem chi tiết" của web tổng có khu vực gallery ảnh giao diện.
 >    - Cập nhật đường dẫn ảnh tương ứng với cấu trúc thư mục `assets/` hoặc `images/` của web tổng.
-> 3. **Kiểm tra placeholder bắt buộc trước khi xuất bản**:
->    - `[TÊN_CỦA_BẠN]` (tên tác giả)
->    - `https://github.com/<github-username>/chess-web` (liên kết mã nguồn)
->    - `https://<github-username>.github.io/chess-web/` (liên kết bản demo)
->    - **Quan trọng**: Đảm bảo có **ít nhất một liên kết mã nguồn hoặc bản demo thật đang hoạt động** (nếu người dùng chưa cung cấp, hãy hỏi lại người dùng hoặc giữ đánh dấu placeholder rõ ràng, tuyệt đối không bịa link giả).
+> 3. **Sử dụng liên kết mã nguồn chính thức**:
+>    - **Liên kết mã nguồn GitHub (đã xác thực, sử dụng được ngay)**: `https://github.com/XDTrSyTai/CHESS-SYTAI` (Git URL: `https://github.com/XDTrSyTai/CHESS-SYTAI.git`).
+>    - AI hãy **gắn trực tiếp liên kết GitHub này** vào thẻ dự án và trang/modal chi tiết trên web tổng (đáp ứng yêu cầu mỗi dự án có ít nhất một liên kết sử dụng được).
+>    - Liên kết demo trực tuyến (`https://xdtrsytai.github.io/CHESS-SYTAI/`) hiện là **tùy chọn chưa bật mặc định** — chỉ hiển thị nút Demo nếu chủ dự án xác nhận đã bật GitHub Pages hoặc cung cấp link Netlify/Vercel.
+>    - Tác giả mặc định ghi `XDTrSyTai` (AI có thể thay bằng họ tên hiển thị chung của web tổng nếu web tổng đã có thông tin cá nhân của chủ dự án).
 > 4. **Ánh xạ nút "Xem chi tiết"**: Gắn nút có nhãn **`Xem chi tiết`** trên thẻ dự án để mở modal hoặc trang chi tiết chứa đầy đủ **5 mục tại Phần 2** bên dưới.
 
 ---
@@ -39,15 +39,16 @@ Xây dựng ứng dụng web chơi cờ vua tối giản bằng 100% HTML5, CSS3
 - **Node.js `assert`** *(phục vụ kiểm thử tự động bộ luật cờ và AI)*
 
 ### 4. Vai trò và phần công việc cá nhân đã thực hiện
-- **Tác giả**: `[TÊN_CỦA_BẠN]`
+- **Tác giả**: `XDTrSyTai` *(hoặc dùng họ tên hiển thị của chủ sở hữu web tổng)*
 - **Vai trò**: Nhà phát triển cá nhân độc lập (Solo Frontend Developer — thực hiện 100% dự án).
 - **Tóm tắt phần việc cá nhân**: Tự thiết kế giao diện tối giản responsive, tự xây dựng engine luật cờ vua chuẩn FIDE bằng JS thuần, tự lập trình AI 3 cấp độ (Minimax + Alpha-Beta + Quiescence), cài đặt tương tác nhấn-chọn & kéo-thả, viết 23 bài kiểm thử tự động và kiểm chứng trực tiếp trên trình duyệt.
 
 ### 5. Liên kết mã nguồn hoặc bản demo
-> Yêu cầu của web tổng: mỗi dự án phải có **ít nhất một liên kết sử dụng được**. Thay `<github-username>` bằng đường dẫn thật sau khi push GitHub / deploy GitHub Pages hoặc Netlify (xem hướng dẫn 3 bước trong `README.md`).
+> Đã đáp ứng yêu cầu **mỗi dự án có ít nhất một liên kết sử dụng được** bằng kho mã nguồn GitHub chính thức bên dưới. AI có thể dùng trực tiếp liên kết này khi thêm vào web dự án cá nhân.
 
-- **Mã nguồn (GitHub)**: `https://github.com/<github-username>/chess-web` *(cần thay bằng link thật)*
-- **Bản demo trực tuyến**: `https://<github-username>.github.io/chess-web/` *(cần thay bằng link thật)*
+- **Mã nguồn (GitHub — sử dụng ngay)**: `https://github.com/XDTrSyTai/CHESS-SYTAI`
+- **Git Repository URL**: `https://github.com/XDTrSyTai/CHESS-SYTAI.git`
+- **Bản demo trực tuyến (tùy chọn)**: Chưa bật mặc định — nếu chủ dự án bật GitHub Pages từ nhánh `main` (xem `README.md`), đường dẫn sẽ là `https://xdtrsytai.github.io/CHESS-SYTAI/`.
 
 ### 6. Nút Xem chi tiết
 - **Nhãn nút**: `Xem chi tiết`

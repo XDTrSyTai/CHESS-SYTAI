@@ -3,6 +3,7 @@
 Thumbs.db
 desktop.ini
 *.log
+.vscode/
 
 # Node (not used at runtime, ignored if ever generated)
 node_modules/
